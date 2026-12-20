@@ -48,5 +48,21 @@ def main() -> None:
     print(f"({len(text)} characters, {len(text.split())} words)")
 
 
+def audit_excuse(text: str) -> dict:
+    """Second-pass audit added after the first local run.
+
+    The excuse lands on three concrete beats: the glue stick, the
+    6:40 timestamp, and the nurse who cannot stop laughing. This
+    check pins those beats so a later edit cannot quietly flatten
+    the scene into a generic sick note.
+    """
+    beats = ("glue stick", "6:40", "nurse", "eyelids")
+    missing = [beat for beat in beats if beat not in text]
+    assert not missing, f"excuse lost its concrete beats: {missing}"
+    assert text.endswith("."), "excuse should close like a real text"
+    return {"beats": len(beats), "chars": len(text)}
+
+
 if __name__ == "__main__":
+    audit_excuse(entry_text())
     main()
